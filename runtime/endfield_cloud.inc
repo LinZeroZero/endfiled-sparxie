@@ -182,7 +182,7 @@ bool ParseHotSlot(const void *method, HotSlot *out) {
         reg = modrm == 0x48 ? 1 : 2;
         out->table_off = code[i + 3];
       } else if (modrm == 0x88 || modrm == 0x90) {
-        // mov rcx|rdx,[rax+disp32] (game 1.7.2 and later)
+        // mov rcx|rdx,[rax+disp32] (seen in game 1.7.2)
         int32_t off;
         memcpy(&off, code + i + 3, 4);
         if (off <= 0 || off > 0x100000)
